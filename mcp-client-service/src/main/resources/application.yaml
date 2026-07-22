@@ -1,0 +1,35 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: mcp-client-service
+  ai:
+    openai:
+      api-key: sk-ws-H.EHHDLED.baZ8.MEQCIFB72XlrHIfTl9GFqGoM6i_6gmFSGscKEckvJBrDxYaIAiB8gIrIAxTmx8Z0y4-RFIpYALNiAwjgjLL9PEG_MDP8Iw
+      base-url: https://llm-kxyljet35zd5rw34.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+      chat:
+        model: qwen3.7-plus
+    mcp:
+      client:
+        # MCP Client 配置
+        name: mcp-client-demo
+        version: 1.0.0
+        type: SYNC
+        request-timeout: 30s
+        toolcallback:
+          enabled: true
+        # SSE 传输配置 - 连接到 MCP Server (端口 8888)
+        sse:
+          connections:
+            mcp-server:
+              # 远程mcp服务器的地址
+              url: http://localhost:8888
+              sse-endpoint: /sse
+
+# 日志配置
+logging:
+  level:
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
+    com.ht.mcpclient: DEBUG

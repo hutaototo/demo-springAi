@@ -1,0 +1,35 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: mcp-server
+  ai:
+    openai:
+      api-key: sk-ws-H.EHHDLED.baZ8.MEQCIFB72XlrHIfTl9GFqGoM6i_6gmFSGscKEckvJBrDxYaIAiB8gIrIAxTmx8Z0y4-RFIpYALNiAwjgjLL9PEG_MDP8Iw
+      base-url: https://llm-kxyljet35zd5rw34.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+      chat:
+        model: qwen3.7-plus
+    mcp:
+      server:
+        name: spring-ai-demo-mcp-server
+        version: 1.0.0
+        type: SYNC
+        # 使用 SSE 协议，便于 MCP Client 连接
+        protocol: SSE
+        stdio: false
+        annotation-scanner:
+          enabled: true
+        capabilities:
+          tools: true
+          resources: true
+          prompts: true
+          completions: true
+          logging: true
+
+# 日志配置
+logging:
+  level:
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
+    com.ht.demospringai: DEBUG
